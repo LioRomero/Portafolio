@@ -46,10 +46,15 @@ const canonical = new URL(path, Astro.site);
    siempre dentro de su perfil. */
 const rutaEs = altEs ?? rutas(profile, 'es')[page];
 const rutaEn = altEn ?? rutas(profile, 'en')[page];
+/* Con barra final, igual que la canónica y el sitemap. */
+const absoluta = (ruta: string) => {
+  const p = withBase(ruta);
+  return new URL(p.endsWith('/') ? p : `${p}/`, Astro.site).href;
+};
 const alternates = [
-  { hreflang: 'es', href: new URL(withBase(rutaEs), Astro.site).href },
-  { hreflang: 'en', href: new URL(withBase(rutaEn), Astro.site).href },
-  { hreflang: 'x-default', href: new URL(withBase(rutaEs), Astro.site).href },
+  { hreflang: 'es', href: absoluta(rutaEs) },
+  { hreflang: 'en', href: absoluta(rutaEn) },
+  { hreflang: 'x-default', href: absoluta(rutaEs) },
 ];
 const ogImage = new URL(withBase(PROFILES[profile].ogImage), Astro.site).href;
 /* Persona en datos estructurados (JSON-LD), solo en la home y en Sobre mí, con

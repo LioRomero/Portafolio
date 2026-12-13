@@ -100,8 +100,11 @@ export const PROFILES: Record<Profile, ProfileDef> = {
       es: 'Consultor de procesos y análisis de negocio',
       en: 'Process & Business Analysis Consultant',
     },
+    // TODO(Emilio): falta la og.jpg nueva (1200×630) con el posicionamiento de procesos.
     ogImage: '/og.jpg',
     noindex: false,
+    // TODO(Emilio): faltan las hojas de vida nuevas (HV_Emilio_Romero_Procesos_ES.pdf y
+    // Resume_Emilio_Romero_Process.pdf); las de public/uploads/ todavía son las anteriores.
     cv: {
       es: '/uploads/cv-emilio-romero-es.pdf',
       en: '/uploads/cv-emilio-romero-en.pdf',
@@ -272,6 +275,7 @@ export const PROFILES: Record<Profile, ProfileDef> = {
      CASES_UX); aquí queda lo que comparte con Sobre mí y los metadatos. */
   ux: {
     puesto: { es: 'UX Designer', en: 'UX Designer' },
+    // TODO(Emilio): faltan HV_Emilio_Romero_UX_ES.pdf y Resume_Emilio_Romero_UX.pdf para reemplazar las de /ux/.
     ogImage: '/og-ux.jpg',
     noindex: true,
     cv: {
