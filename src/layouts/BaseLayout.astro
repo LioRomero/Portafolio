@@ -8,6 +8,8 @@ import '@fontsource/instrument-serif/latin-400.css';
 import '@fontsource/instrument-serif/latin-400-italic.css';
 import '../styles/global.css';
 import TopBar from '../components/TopBar.astro';
+import Analytics from '../components/Analytics.astro';
+import { avisoAnalitica } from '../lib/analitica';
 import { DEFAULTS, KEYS } from '../lib/prefs';
 import { UI, type Lang, type PageKey } from '../content/ui';
 import { PROFILES, rutas, type Profile } from '../content/profiles';
@@ -30,11 +32,9 @@ interface Props {
    * página pone en el slot `cabecera` (y su pie en `pie`). La raíz no lo usa.
    */
   tema?: 'oscuro' | 'claro';
-  /** Pide aparecer en buscadores aunque el perfil sea noindex (casos de /ux/). */
-  indexable?: boolean;
 }
 
-const { title, description, lang, page, altEs, altEn, profile = 'ba', tema = 'oscuro', indexable = false } = Astro.props;
+const { title, description, lang, page, altEs, altEn, profile = 'ba', tema = 'oscuro' } = Astro.props;
 const claro = tema === 'claro';
 
 /* `Astro.url.pathname` ya incluye el `base`. Se fuerza la barra final para que
@@ -52,23 +52,28 @@ const alternates = [
   { hreflang: 'x-default', href: new URL(withBase(rutaEs), Astro.site).href },
 ];
 const ogImage = new URL(withBase(PROFILES[profile].ogImage), Astro.site).href;
-/* Persona en datos estructurados (JSON-LD), solo en la home y en Sobre mí. Es
-   donde vive el cargo completo para buscadores sin aparecer en la página: en
-   la raíz, "UX Strategist & Business Analyst". */
+/* Persona en datos estructurados (JSON-LD), solo en la home y en Sobre mí, con
+   el cargo del perfil en el idioma de la página. */
 const persona =
   page === 'home' || page === 'about'
     ? JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'Person',
         name: 'Emilio Romero',
-        jobTitle: PROFILES[profile].puesto,
+        jobTitle: PROFILES[profile].puesto[lang],
         url: new URL(withBase(rutas(profile, lang).home), Astro.site).href,
         address: { '@type': 'PostalAddress', addressLocality: 'Bogotá', addressCountry: 'CO' },
         sameAs: ['https://www.linkedin.com/in/emilio-romero-gutierrez'],
       })
     : null;
-const noindex = PROFILES[profile].noindex && !indexable;
+/* /ux/ entero queda fuera de buscadores: solo se indexa la raíz. */
+const noindex = PROFILES[profile].noindex;
+/* Código de verificación de Google Search Console. Llega como variable del
+   repo en el build de GitHub Actions; sin código, no se emite la etiqueta. */
+const gsc = (import.meta.env.PUBLIC_GSC_VERIFICATION ?? '').trim();
 const favicon = withBase('/favicon.svg');
+/* En /ux/ el aviso va dentro de su propio pie (PieUx). */
+const aviso = claro ? null : avisoAnalitica(lang);
 ---
 
 <!doctype html>
@@ -79,6 +84,7 @@ const favicon = withBase('/favicon.svg');
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
+    {gsc && <meta name="google-site-verification" content={gsc} />}
     <link rel="icon" href={favicon} type="image/svg+xml" />
 
     <link rel="canonical" href={canonical} />
@@ -100,6 +106,7 @@ const favicon = withBase('/favicon.svg');
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     {persona && <script is:inline type="application/ld+json" set:html={persona} />}
+    <Analytics />
 
     {/*
       Modo, idioma y movimiento se aplican antes del primer pintado. Sin esto,
@@ -137,6 +144,14 @@ const favicon = withBase('/favicon.svg');
 
     <slot name="pie" />
 
+    {
+      aviso && (
+        <footer class="aviso-analitica">
+          <p>{aviso}</p>
+        </footer>
+      )
+    }
+
     {/* Barra de progreso de lectura: 2px arriba, ancho proporcional al scroll. */}
     <script>
       const bar = document.getElementById('read-progress');
@@ -164,6 +179,14 @@ const favicon = withBase('/favicon.svg');
 
 
     <style>
+      .aviso-analitica {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 24px clamp(20px, 4vw, 40px) 32px;
+        font-size: 13px;
+        color: var(--dimmer);
+      }
+
       #read-progress {
         position: fixed;
         left: 0;
