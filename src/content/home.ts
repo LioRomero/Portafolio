@@ -6,14 +6,15 @@ export const HOME = {
   es: {
     ctaTitle: '¿Tienes un problema que todavía nadie sabe enunciar?',
     ctaSub: 'Esa es exactamente la parte que me gusta. Elige el canal que te quede más cómodo.',
-    heroA: 'Antes de la pantalla, hay',
-    heroB: 'una persona',
-    heroThinking: 'pensando',
-    heroAnd: 'y',
-    heroFeeling: 'sintiendo',
-    heroTail: 'algo.',
+    /* Titular: «Entiendo cómo funciona una empresa por dentro y cómo la vive su
+       cliente por fuera.» Las dos partes en color van en heroB y heroFeeling. */
+    heroA: 'Entiendo cómo funciona una empresa',
+    heroB: 'por dentro',
+    heroAnd: ' y cómo la vive su cliente',
+    heroFeeling: 'por fuera',
+    heroTail: '.',
     heroSub:
-      'Soy Emilio. Investigo esa parte: qué entiende alguien, qué le da miedo, dónde se rinde. Ahí está casi siempre el problema del negocio — y la solución que sí se usa.',
+      'Soy Emilio, consultor de procesos y análisis de negocio en Bogotá. Mapeo procesos, levanto requerimientos y encuentro dónde se traba la operación, usando la investigación con usuarios para decidir qué mejorar primero.',
     heroFindHint: 'Los puntos que laten esconden notas mías. Encuentra las ocho.',
     seeCases: 'Ver los casos',
     readEmotion: 'Qué leo en una emoción',
@@ -149,14 +150,13 @@ export const HOME = {
   en: {
     ctaTitle: 'Got a problem nobody can quite name yet?',
     ctaSub: "That's exactly the part I enjoy. Pick whichever channel suits you.",
-    heroA: "Before the screen, there's",
-    heroB: 'a person',
-    heroThinking: 'thinking',
-    heroAnd: 'and',
-    heroFeeling: 'feeling',
-    heroTail: 'something.',
+    heroA: 'I understand how a company works',
+    heroB: 'on the inside',
+    heroAnd: ', and how its customers experience it',
+    heroFeeling: 'on the outside',
+    heroTail: '.',
     heroSub:
-      "I'm Emilio. I research that part: what someone understands, what scares them, where they give up. That's almost always where the business problem lives — and the solution people actually use.",
+      "I'm Emilio, a process and business analysis consultant based in Bogotá. I map processes, gather requirements and find where operations get stuck, using user research to decide what to improve first.",
     heroFindHint: 'The pulsing dots hide notes of mine. Find all eight.',
     seeCases: 'See the cases',
     readEmotion: 'What I read in an emotion',
@@ -742,7 +742,7 @@ export const HOME_UX = {
     sobre: {
       a: 'Curioso de oficio,',
       em: 'estratega por costumbre.',
-      texto: 'Diseñador Interactivo (UJTL), Bootcamp UX Front-End (Cymetria) y McKinsey.org Forward en curso. Español nativo, inglés C1 y lengua de señas colombiana básica.',
+      texto: 'Diseñador Interactivo (UJTL), Bootcamp UX Front-End (Cymetria) y McKinsey.org Forward Program (2026). Español nativo, inglés C1 y lengua de señas colombiana básica.',
       mas: 'Trayectoria completa y formación →',
     },
     pymes: {
@@ -979,7 +979,7 @@ export const HOME_UX = {
     sobre: {
       a: 'Curious by trade,',
       em: 'strategist by habit.',
-      texto: 'Interactive Designer (UJTL), UX Front-End Bootcamp (Cymetria) and McKinsey.org Forward in progress. Native Spanish, C1 English and basic Colombian Sign Language.',
+      texto: 'Interactive Designer (UJTL), UX Front-End Bootcamp (Cymetria) and McKinsey.org Forward Program (2026). Native Spanish, C1 English and basic Colombian Sign Language.',
       mas: 'Full track record and education →',
     },
     pymes: {
