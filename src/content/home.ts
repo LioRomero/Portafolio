@@ -652,7 +652,7 @@ export const HOME_UX = {
         problema: 'Implementaciones que no funcionaban porque la configuración no coincidía con el proceso real de los equipos.',
         rol: 'Technical Architect · QStrauss Consulting',
         metodo: 'Sesiones de pre-discovery y discovery junto al business analyst, mapeo del proceso real contra el configurado y pruebas de punta a punta',
-        resultado: 'Una estrategia de adopción por rol, con su documentación y capacitación, que se adoptó con un cliente.',
+        resultado: 'Configuración en producción (flujos, colas de solicitudes, formularios, calendarios y usuarios) y una documentación que redujo el tiempo de capacitaciones y reuniones.',
         duracion: 'Desde abr 2026 · actualidad',
         hice: [
           'Participé en el levantamiento de requerimientos, junto al business analyst.',
@@ -889,7 +889,7 @@ export const HOME_UX = {
         problema: 'Implementations that weren’t working because the configuration didn’t match the teams’ real process.',
         rol: 'Technical Architect · QStrauss Consulting',
         metodo: 'Pre-discovery and discovery sessions alongside the business analyst, mapping the real process against the configured one, and end-to-end testing',
-        resultado: 'A role-based adoption strategy, with its documentation and training, adopted by one client.',
+        resultado: 'Configuration in production (workflows, request queues, forms, calendars and users) and documentation that reduced time spent on trainings and meetings.',
         duracion: 'Since Apr 2026 · present',
         hice: [
           'I took part in requirements gathering, alongside the business analyst.',

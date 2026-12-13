@@ -242,7 +242,7 @@ export const PROFILES: Record<Profile, ProfileDef> = {
         },
         {
           label: 'Consultoría y estrategia',
-          items: ['Análisis de requerimientos', 'Mapeo de procesos', 'Gestión de stakeholders', 'Estrategia de adopción', 'QA de flujos', 'Metodologías ágiles'],
+          items: ['Análisis de requerimientos', 'Mapeo de procesos', 'Gestión de stakeholders', 'Capacitación y documentación', 'QA de flujos', 'Metodologías ágiles'],
         },
         {
           label: 'Herramientas',
@@ -257,7 +257,7 @@ export const PROFILES: Record<Profile, ProfileDef> = {
           bullets: [
             'Participo de punta a punta en implementaciones de Adobe Workfront para clientes enterprise de retail, banca y consumo masivo, desde el discovery hasta la salida a producción: asesoro cómo implementar y cómo trabajar en la herramienta, junto al project manager y el business analyst, que lideran la configuración.',
             'Mapeo cómo trabaja realmente cada equipo frente a lo configurado en la herramienta, para separar lo estándar de la plataforma de lo propio de cada cliente.',
-            'Diseñé una estrategia de adopción por rol, con documentación y capacitaciones, que se adoptó con un cliente en una implementación de unos 6 meses de punta a punta.',
+            'Mejoré el proceso de capacitación para nuevos integrantes: la documentación que produje redujo el tiempo de capacitaciones y reuniones con clientes. Configuré flujos, colas de solicitudes, formularios, calendarios y usuarios que hoy se usan en producción.',
             'Pruebo los flujos de punta a punta con desarrollo, revisando bugs antes de llegar al cliente, y apoyo las pruebas del cliente (UAT).',
           ],
         },
@@ -330,7 +330,7 @@ export const PROFILES: Record<Profile, ProfileDef> = {
         },
         {
           label: 'Consulting & strategy',
-          items: ['Requirements analysis', 'Process mapping', 'Stakeholder management', 'Adoption strategy', 'Flow QA', 'Agile'],
+          items: ['Requirements analysis', 'Process mapping', 'Stakeholder management', 'Training and documentation', 'Flow QA', 'Agile'],
         },
         {
           label: 'Tools',
@@ -345,7 +345,7 @@ export const PROFILES: Record<Profile, ProfileDef> = {
           bullets: [
             'Take part end to end in Adobe Workfront implementations for enterprise clients in retail, banking and consumer goods, from discovery to go-live, advising on how to implement and work in the tool alongside the project manager and business analyst, who lead the configuration.',
             'Map how each team really works against what is configured in the tool, to separate what is standard on the platform from what is specific to each client.',
-            'Designed a role-based adoption strategy, with documentation and training, adopted by one client in an end-to-end implementation of about 6 months.',
+            'Improved the training process for new team members: the documentation I produced reduced time spent on trainings and client meetings. Configured workflows, request queues, forms, calendars and users now used in production.',
             'Test flows end to end with development, reviewing bugs before they reach the client, and support client testing (UAT).',
           ],
         },

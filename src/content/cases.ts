@@ -1010,10 +1010,10 @@ export const CASES_UX: Record<CaseKey, { es: CasoUx; en: CasoUx }> = {
       ficha: {
         rol: 'Participación en todo el ciclo de la implementación junto al business analyst, mapeo de la configuración contra el proceso real, pruebas de punta a punta y diseño de la documentación como producto.',
         decidi: 'Tratar la documentación como un sistema reutilizable, organizado por rol, y no como un anexo que se escribe al final de cada proyecto.',
-        cambio: 'Una estrategia de adopción por rol que se adoptó con un cliente. Lo que buscaba: menos tiempo en capacitaciones y aclaraciones.',
+        cambio: 'Mejoré el proceso de capacitación para nuevos integrantes, y la documentación que produje redujo el tiempo de capacitaciones y reuniones con clientes. Configuré flujos, colas de solicitudes, formularios, calendarios y usuarios que hoy se usan en producción.',
       },
       masAlla: 'Además de configurar, propuse tratar la documentación como un producto organizado por rol, para que los equipos pudieran operar sin depender del consultor.',
-      adopcion: 'La estrategia de adopción por rol sí se adoptó con un cliente, en una implementación de unos 6 meses de punta a punta. La herramienta de documentación que propuse no se adoptó en ese momento.',
+      adopcion: 'En parte. Propuse una estrategia de adopción por rol, pero no llegó a implementarse. Lo que sí se usa: parte de la configuración que hice está en producción, y la documentación redujo el tiempo de capacitaciones y reuniones con clientes. La herramienta de documentación que propuse no se adoptó en ese momento.',
       nota: 'Es el caso más reciente y el que menos puedo mostrar. Por el NDA no hay capturas, esquemas ni nombres de clientes: todo se cuenta en texto.',
       radiografia: 'Sin el insight, este caso es “escribimos más documentación”. Nada explica por qué el cliente seguía preguntando lo mismo, ni por qué esta vez iba a dejar de hacerlo.',
       s1: {
@@ -1065,7 +1065,7 @@ export const CASES_UX: Record<CaseKey, { es: CasoUx; en: CasoUx }> = {
         grande: 'Menos sesiones repetidas',
         p: 'en implementaciones que duran de 3 a más de 6 meses. Mi lectura es que los entregables de documentación redujeron el tiempo en capacitaciones, reuniones y aclaraciones dentro de ese ciclo, pero no tengo una cifra que pueda publicar.',
         extra: 'Lo que no estaba en el encargo: el trabajo dejó de medirse en sesiones dictadas y pasó a medirse en cuánto podía avanzar el cliente sin nosotros.',
-        exito: 'El indicador que elegí fue la adopción por rol: que cada equipo resolviera sus dudas con la documentación en vez de pedir otra sesión. Se logró con un cliente. Con más tiempo habría medido cuántas sesiones repetidas dejaron de pedirse por implementación.',
+        exito: 'El indicador que propuse fue la adopción por rol: que cada equipo resolviera sus dudas con la documentación en vez de pedir otra sesión. La estrategia no llegó a implementarse, así que no lo pude medir. Con más tiempo habría medido cuántas sesiones repetidas dejaron de pedirse por implementación.',
       },
       s7: {
         aprendi: 'La parte más frágil de una implementación no es la configuración: es lo que el cliente entiende de ella. En consultoría, la documentación no es el cierre del proyecto; es parte del producto.',
@@ -1087,10 +1087,10 @@ export const CASES_UX: Record<CaseKey, { es: CasoUx; en: CasoUx }> = {
       ficha: {
         rol: 'Taking part in the whole implementation cycle alongside the business analyst, mapping the configuration against the real process, end-to-end testing and designing documentation as a product.',
         decidi: 'Treat documentation as a reusable system, organized by role, and not as an appendix written at the end of each project.',
-        cambio: 'A role-based adoption strategy adopted by one client. What I was after: less time spent on training and clarifications.',
+        cambio: 'Improved the training process for new team members, and the documentation I produced reduced time spent on trainings and client meetings. Configured workflows, request queues, forms, calendars and users now used in production.',
       },
       masAlla: 'Beyond configuring, I proposed treating documentation as a product organized by role, so teams could operate without depending on the consultant.',
-      adopcion: 'The role-based adoption strategy was adopted by one client, in an end-to-end implementation of about 6 months. The documentation tool I proposed wasn’t adopted at the time.',
+      adopcion: 'Partly. I proposed a role-based adoption strategy, but it was never implemented. What is in use: part of the configuration I did is in production, and the documentation reduced time spent on trainings and client meetings. The documentation tool I proposed wasn’t adopted at the time.',
       nota: 'It’s the most recent case and the one I can show least of. Because of the NDA there are no screenshots, diagrams or client names: everything is told in text.',
       radiografia: 'Without the insight, this case reads as “we wrote more documentation”. Nothing explains why the client kept asking the same questions, or why this time they would stop.',
       s1: {
@@ -1142,7 +1142,7 @@ export const CASES_UX: Record<CaseKey, { es: CasoUx; en: CasoUx }> = {
         grande: 'Fewer repeated sessions',
         p: 'in implementations that last from 3 to more than 6 months. My reading is that the documentation deliverables cut the time spent on training, meetings and clarifications within that cycle, but I don’t have a figure I can publish.',
         extra: 'What wasn’t in the brief: the work stopped being measured in sessions delivered and started being measured in how far the client could get without us.',
-        exito: 'The indicator I chose was adoption by role: each team solving its questions with the documentation instead of asking for another session. It was achieved with one client. With more time I would have measured how many repeated sessions stopped being requested per implementation.',
+        exito: 'The indicator I proposed was adoption by role: each team solving its questions with the documentation instead of asking for another session. The strategy was never implemented, so I couldn’t measure it. With more time I would have measured how many repeated sessions stopped being requested per implementation.',
       },
       s7: {
         aprendi: 'The most fragile part of an implementation isn’t the configuration: it’s what the client understands of it. In consulting, documentation isn’t the close of the project; it’s part of the product.',
