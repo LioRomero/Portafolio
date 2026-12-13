@@ -21,6 +21,8 @@ const CV_PDFS = PROFILES[profile].cv;
 const t = HOME[lang];
 const waBody = PROFILES[profile][lang].contacto?.whatsapp ?? t.waBody;
 const title = Astro.props.title ?? t.ctaTitle;
+/* Asunto del correo: /ux/ conserva "Proyecto UX"; la raíz habla de empleo. */
+const asunto = profile === 'ux' ? 'Proyecto UX' : lang === 'es' ? 'Oportunidad laboral' : 'Job opportunity';
 const sub = Astro.props.sub ?? t.ctaSub;
 ---
 
@@ -37,7 +39,7 @@ const sub = Astro.props.sub ?? t.ctaSub;
         <p class="channel-body">{waBody}</p>
       </a>
 
-      <a class="card" href={`mailto:${CONTACT_EMAIL}?subject=Proyecto%20UX`}>
+      <a class="card" href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(asunto)}`}>
         <div class="label label--mind">{t.mailLabel}</div>
         <div class="channel-title channel-title--mail">{CONTACT_EMAIL}</div>
         <p class="channel-body">{t.mailBody}</p>

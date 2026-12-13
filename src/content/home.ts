@@ -6,14 +6,15 @@ export const HOME = {
   es: {
     ctaTitle: '¿Tienes un problema que todavía nadie sabe enunciar?',
     ctaSub: 'Esa es exactamente la parte que me gusta. Elige el canal que te quede más cómodo.',
-    heroA: 'Antes de la pantalla, hay',
-    heroB: 'una persona',
-    heroThinking: 'pensando',
-    heroAnd: 'y',
-    heroFeeling: 'sintiendo',
-    heroTail: 'algo.',
+    /* Titular: «Entiendo cómo funciona una empresa por dentro y cómo la vive su
+       cliente por fuera.» Las dos partes en color van en heroB y heroFeeling. */
+    heroA: 'Entiendo cómo funciona una empresa',
+    heroB: 'por dentro',
+    heroAnd: ' y cómo la vive su cliente',
+    heroFeeling: 'por fuera',
+    heroTail: '.',
     heroSub:
-      'Soy Emilio. Investigo esa parte: qué entiende alguien, qué le da miedo, dónde se rinde. Ahí está casi siempre el problema del negocio — y la solución que sí se usa.',
+      'Soy Emilio, consultor de procesos y análisis de negocio en Bogotá. Mapeo procesos, levanto requerimientos y encuentro dónde se traba la operación, usando la investigación con usuarios para decidir qué mejorar primero.',
     heroFindHint: 'Los puntos que laten esconden notas mías. Encuentra las ocho.',
     seeCases: 'Ver los casos',
     readEmotion: 'Qué leo en una emoción',
@@ -149,14 +150,13 @@ export const HOME = {
   en: {
     ctaTitle: 'Got a problem nobody can quite name yet?',
     ctaSub: "That's exactly the part I enjoy. Pick whichever channel suits you.",
-    heroA: "Before the screen, there's",
-    heroB: 'a person',
-    heroThinking: 'thinking',
-    heroAnd: 'and',
-    heroFeeling: 'feeling',
-    heroTail: 'something.',
+    heroA: 'I understand how a company works',
+    heroB: 'on the inside',
+    heroAnd: ', and how its customers experience it',
+    heroFeeling: 'on the outside',
+    heroTail: '.',
     heroSub:
-      "I'm Emilio. I research that part: what someone understands, what scares them, where they give up. That's almost always where the business problem lives — and the solution people actually use.",
+      "I'm Emilio, a process and business analysis consultant based in Bogotá. I map processes, gather requirements and find where operations get stuck, using user research to decide what to improve first.",
     heroFindHint: 'The pulsing dots hide notes of mine. Find all eight.',
     seeCases: 'See the cases',
     readEmotion: 'What I read in an emotion',
@@ -391,8 +391,49 @@ export const EMOTIONS = [
 /** Resumen de los tres casos tal como aparece en la home (versión corta). */
 export const HOME_CASES = [
   {
-    key: 'ropofy',
+    key: 'qstrauss',
     flip: false,
+    findIdx: 6,
+    shots: [
+      { src: '/assets/diag/qs-flujo.svg', es: ['Diagrama de flujo del caso (sin NDA)', 'El ciclo que se rompió: de la sesión repetida al material que se produce una vez.'], en: ['Case flow diagram (NDA-safe)', 'The cycle that broke: from repeated session to material produced once.'] },
+      { src: '/assets/diag/qs-nav-despues.svg', es: ['Esquema de la navegación consolidada — sin datos reales', 'La navegación consolidada en dos niveles.'], en: ['Redrawn Custom Canvas wireframe — no real data', 'Navigation consolidated into two levels.'] },
+    ],
+    es: {
+      chips: [['Consultoría · Enterprise', 'mind'], ['Diseño de servicios', 'line'], ['Abr 2026 – hoy', 'line']],
+      title: 'QStrauss · La documentación como producto',
+      lede: 'Entregábamos la plataforma configurada y el conocimiento se quedaba con nosotros. Meses después, el cliente seguía llamando para preguntar cómo funcionaba lo que ya tenía.',
+      rows: [
+        ['Insight', 'Las dudas se repetían dentro del mismo cliente, con los mismos equipos. No era un problema de configuración: era de transferencia de conocimiento.', 'insight'],
+        ['Decisión', 'Tratar la documentación como un sistema reutilizable de dominios y slots, no como un anexo que se escribe al final de cada proyecto.', 'insight'],
+        ['Resultado', 'Configuración en producción y un proceso de capacitación mejorado para nuevos integrantes: menos horas en capacitaciones y reuniones, en implementaciones de 3 a más de 6 meses. En el camino supervisé a una persona junior.', 'win'],
+      ],
+      tags: [['Dependencia', 'feel'], ['Reproceso', 'line'], ['→ Autonomía', 'clarity']],
+      xray:
+        'Sin el insight, este caso es “escribimos más documentación”. Nada explica por qué el cliente seguía preguntando lo mismo, ni por qué esta vez iba a dejar de hacerlo.',
+      method: 'Método: auditoría de la herramienta interna de documentación y revisión de las sesiones y preguntas que se repetían tras la entrega.',
+      quote: '“No sabemos cómo quedó configurado lo nuestro ni a quién preguntarle.”',
+      discard: 'Lo que descarté: empezar por rediseñar los componentes. El desorden se veía ahí, pero vivía en el sistema de espaciado y color.',
+    },
+    en: {
+      chips: [['Consulting · Enterprise', 'mind'], ['Service design', 'line'], ['Apr 2026 – present', 'line']],
+      title: 'QStrauss · Documentation as a product',
+      lede: 'We delivered the platform configured and the knowledge stayed with us. Months later the client was still calling to ask how the thing they already owned worked.',
+      rows: [
+        ['Insight', 'The same questions repeated within the same client, with the same teams. Not a configuration problem: a knowledge-transfer one.', 'insight'],
+        ['Decision', 'Treat documentation as a reusable system of domains and slots, not as an appendix written at the end of each project.', 'insight'],
+        ['Outcome', 'Configuration in production and an improved training process for new team members: fewer hours on trainings and meetings, in implementations running 3 to 6+ months. Along the way I supervised a junior team member.', 'win'],
+      ],
+      tags: [['Dependency', 'feel'], ['Rework', 'line'], ['→ Autonomy', 'clarity']],
+      xray:
+        'Without the insight, this case reads as “we wrote more documentation”. Nothing explains why the client kept asking the same questions, or why this time they would stop.',
+      method: 'Method: an audit of the internal documentation tool and a review of the sessions and questions that kept repeating after delivery.',
+      quote: "“We don't know how ours ended up configured, or who to ask.”",
+      discard: 'What I ruled out: starting by redesigning the components. The disorder showed there, but it lived in the spacing and colour system.',
+    },
+  },
+  {
+    key: 'ropofy',
+    flip: true,
     findIdx: 5,
     shots: [
       { src: '/assets/diag/ropofy-despues.svg', es: ['Esquema de la arquitectura después', 'La home después: el contacto es parte del recorrido.'], en: ['Redesigned architecture diagram', 'The home after: contact is part of the journey.'] },
@@ -411,7 +452,7 @@ export const HOME_CASES = [
       tags: [['Espera', 'feel'], ['Desconfianza', 'line'], ['→ Hábito', 'clarity']],
       xray:
         'Sin el insight, este caso es “hicimos una web nueva”. La decisión no se puede defender y el resultado parece suerte.',
-      method: 'Método: 6 entrevistas a clientes recientes y revisión de tres meses de conversaciones entrantes, canal por canal.',
+      method: 'Método: 6 entrevistas a clientes recientes y revisión de tres meses de conversaciones entrantes, canal por canal. Después, seguimiento de métricas de atracción, retención, ventas, redes y tiempos de respuesta.',
       quote: '“Escribí el viernes y me contestaron el martes. Ya había comprado en otro lado.”',
       discard: 'Lo que descarté: un chatbot. La empresa no tenía el volumen para justificarlo y habría añadido una espera más — con una respuesta menos útil.',
     },
@@ -427,50 +468,9 @@ export const HOME_CASES = [
       tags: [['Waiting', 'feel'], ['Distrust', 'line'], ['→ Habit', 'clarity']],
       xray:
         "Without the insight, this case reads as “we built a new website”. The decision can't be defended and the outcome looks like luck.",
-      method: 'Method: 6 interviews with recent customers and a review of three months of inbound conversations, channel by channel.',
+      method: 'Method: 6 interviews with recent customers and a review of three months of inbound conversations, channel by channel. Then, tracking acquisition, retention, sales, social reach and response-time metrics.',
       quote: "“I wrote on Friday and they replied on Tuesday. I'd already bought elsewhere.”",
       discard: "What I ruled out: a chatbot. The company didn't have the volume to justify it and it would have added one more wait — with a less useful answer.",
-    },
-  },
-  {
-    key: 'qstrauss',
-    flip: true,
-    findIdx: 6,
-    shots: [
-      { src: '/assets/diag/qs-flujo.svg', es: ['Diagrama de flujo del caso (sin NDA)', 'El ciclo que se rompió: de la sesión repetida al material que se produce una vez.'], en: ['Case flow diagram (NDA-safe)', 'The cycle that broke: from repeated session to material produced once.'] },
-      { src: '/assets/diag/qs-nav-despues.svg', es: ['Esquema de la navegación consolidada — sin datos reales', 'La navegación consolidada en dos niveles.'], en: ['Redrawn Custom Canvas wireframe — no real data', 'Navigation consolidated into two levels.'] },
-    ],
-    es: {
-      chips: [['Consultoría · Enterprise', 'mind'], ['Diseño de servicios', 'line'], ['Abr – Nov 2026', 'line']],
-      title: 'QStrauss · La documentación como producto',
-      lede: 'Entregábamos la plataforma configurada y el conocimiento se quedaba con nosotros. Meses después, el cliente seguía llamando para preguntar cómo funcionaba lo que ya tenía.',
-      rows: [
-        ['Insight', 'Las dudas se repetían dentro del mismo cliente, con los mismos equipos. No era un problema de configuración: era de transferencia de conocimiento.', 'insight'],
-        ['Decisión', 'Tratar la documentación como un sistema reutilizable de dominios y slots, no como un anexo que se escribe al final de cada proyecto.', 'insight'],
-        ['Resultado', 'Menos horas en capacitaciones y aclaraciones dentro de implementaciones de 3 a más de 6 meses.', 'win'],
-      ],
-      tags: [['Dependencia', 'feel'], ['Reproceso', 'line'], ['→ Autonomía', 'clarity']],
-      xray:
-        'Sin el insight, este caso es “escribimos más documentación”. Nada explica por qué el cliente seguía preguntando lo mismo, ni por qué esta vez iba a dejar de hacerlo.',
-      method: 'Método: auditoría de la herramienta interna de documentación y revisión de las sesiones y preguntas que se repetían tras la entrega.',
-      quote: '“No sabemos cómo quedó configurado lo nuestro ni a quién preguntarle.”',
-      discard: 'Lo que descarté: empezar por rediseñar los componentes. El desorden se veía ahí, pero vivía en el sistema de espaciado y color.',
-    },
-    en: {
-      chips: [['Consulting · Enterprise', 'mind'], ['Service design', 'line'], ['Apr – Nov 2026', 'line']],
-      title: 'QStrauss · Documentation as a product',
-      lede: 'We delivered the platform configured and the knowledge stayed with us. Months later the client was still calling to ask how the thing they already owned worked.',
-      rows: [
-        ['Insight', 'The same questions repeated within the same client, with the same teams. Not a configuration problem: a knowledge-transfer one.', 'insight'],
-        ['Decision', 'Treat documentation as a reusable system of domains and slots, not as an appendix written at the end of each project.', 'insight'],
-        ['Outcome', 'Fewer hours on training and clarifications inside implementations running 3 to 6+ months.', 'win'],
-      ],
-      tags: [['Dependency', 'feel'], ['Rework', 'line'], ['→ Autonomy', 'clarity']],
-      xray:
-        'Without the insight, this case reads as “we wrote more documentation”. Nothing explains why the client kept asking the same questions, or why this time they would stop.',
-      method: 'Method: an audit of the internal documentation tool and a review of the sessions and questions that kept repeating after delivery.',
-      quote: "“We don't know how ours ended up configured, or who to ask.”",
-      discard: 'What I ruled out: starting by redesigning the components. The disorder showed there, but it lived in the spacing and colour system.',
     },
   },
   {
@@ -652,7 +652,7 @@ export const HOME_UX = {
         problema: 'Implementaciones que no funcionaban porque la configuración no coincidía con el proceso real de los equipos.',
         rol: 'Technical Architect · QStrauss Consulting',
         metodo: 'Sesiones de pre-discovery y discovery junto al business analyst, mapeo del proceso real contra el configurado y pruebas de punta a punta',
-        resultado: 'Una estrategia de adopción por rol, con su documentación y capacitación, que se adoptó con un cliente.',
+        resultado: 'Configuración en producción (flujos, colas de solicitudes, formularios, calendarios y usuarios) y una documentación que redujo el tiempo de capacitaciones y reuniones.',
         duracion: 'Desde abr 2026 · actualidad',
         hice: [
           'Participé en el levantamiento de requerimientos, junto al business analyst.',
@@ -742,7 +742,7 @@ export const HOME_UX = {
     sobre: {
       a: 'Curioso de oficio,',
       em: 'estratega por costumbre.',
-      texto: 'Diseñador Interactivo (UJTL), Bootcamp UX Front-End (Cymetria) y McKinsey.org Forward en curso. Español nativo, inglés C1 y lengua de señas colombiana básica.',
+      texto: 'Diseñador Interactivo (UJTL), Bootcamp UX Front-End (Cymetria) y McKinsey.org Forward Program (2026). Español nativo, inglés C1 y lengua de señas colombiana básica.',
       mas: 'Trayectoria completa y formación →',
     },
     pymes: {
@@ -889,7 +889,7 @@ export const HOME_UX = {
         problema: 'Implementations that weren’t working because the configuration didn’t match the teams’ real process.',
         rol: 'Technical Architect · QStrauss Consulting',
         metodo: 'Pre-discovery and discovery sessions alongside the business analyst, mapping the real process against the configured one, and end-to-end testing',
-        resultado: 'A role-based adoption strategy, with its documentation and training, adopted by one client.',
+        resultado: 'Configuration in production (workflows, request queues, forms, calendars and users) and documentation that reduced time spent on trainings and meetings.',
         duracion: 'Since Apr 2026 · present',
         hice: [
           'I took part in requirements gathering, alongside the business analyst.',
@@ -979,7 +979,7 @@ export const HOME_UX = {
     sobre: {
       a: 'Curious by trade,',
       em: 'strategist by habit.',
-      texto: 'Interactive Designer (UJTL), UX Front-End Bootcamp (Cymetria) and McKinsey.org Forward in progress. Native Spanish, C1 English and basic Colombian Sign Language.',
+      texto: 'Interactive Designer (UJTL), UX Front-End Bootcamp (Cymetria) and McKinsey.org Forward Program (2026). Native Spanish, C1 English and basic Colombian Sign Language.',
       mas: 'Full track record and education →',
     },
     pymes: {

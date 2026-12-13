@@ -28,8 +28,8 @@ export default defineConfig({
     preact({ compat: true }),
     sitemap({
       i18n: { defaultLocale: 'es', locales: { es: 'es-CO', en: 'en' } },
-      // Solo se anuncia el perfil /ux/: la raíz son redirecciones a él.
-      filter: (page) => !page.includes('/404') && page.includes('/ux/') && !/\/ux\/(casos|en\/cases)\/?$/.test(page),
+      // Solo se anuncia la raíz: /ux/ lleva noindex en todas sus páginas.
+      filter: (page) => !page.includes('/404') && !page.includes('/ux/'),
     }),
   ],
   i18n: {

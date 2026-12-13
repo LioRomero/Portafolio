@@ -4,8 +4,8 @@ import type { Lang } from '../content/ui';
 /**
  * Caso QStrauss · "Una implementación, etapa por etapa". Un recorrido por las
  * seis etapas de mi trabajo en una implementación enterprise; en la última,
- * un selector muestra qué necesita cada rol y cuándo (la estrategia de
- * adopción). Sin datos de clientes: es el método, no un proyecto.
+ * un selector muestra qué necesita cada rol y cuándo (la documentación por
+ * rol). Sin datos de clientes: es el método, no un proyecto.
  *
  * Etapas = las fases estándar de una implementación (nombres genéricos de la
  * industria, sin datos del programa ni del cliente). Cada etapa dice si la
@@ -15,7 +15,7 @@ import type { Lang } from '../content/ui';
 
 const T = {
   es: {
-    skill: 'Habilidad · Procesos, QA y adopción',
+    skill: 'Habilidad · Procesos, QA y capacitación',
     titulo: 'Una implementación, etapa por etapa',
     instr: 'Recorre las etapas con las flechas o tocándolas. En la última, elige un rol.',
     etapasLabel: 'Etapas de una implementación',
@@ -35,7 +35,7 @@ const T = {
       { t: "Diseño", papel: "Participo", hago: "Los requerimientos se traducen al diseño de la solución: flujos, configuración e integraciones. Participo en esa definición, pasa por revisión interna y el cliente lo aprueba antes de construir, lo que frena las personalizaciones que se salen del alcance.", entrego: "Documento de diseño de la solución, aprobado." },
       { t: "Build", papel: "Asesoro · la configuración la lideran el project manager y el business analyst", hago: "Adobe Workfront se configura sobre el diseño aprobado y los avances se muestran en demos para ajustar con el cliente antes de llegar a pruebas. Mi papel es la consultoría: asesorar cómo implementar y cómo trabajar en la herramienta.", entrego: "La solución configurada y documentada." },
       { t: "Pruebas", papel: "Comparto · el business analyst guía al cliente, yo hago el QA técnico", hago: "El cliente valida con escenarios reales y guiones de prueba, guiado por el business analyst. Yo reviso cada flujo de punta a punta y resuelvo los bugs con desarrollo antes de la aprobación formal.", entrego: "Bugs resueltos y aprobación del cliente antes de salir a producción." },
-      { t: "Lanzamiento", papel: "Comparto · el business analyst capacita, yo diseño la adopción por rol", hago: "Salida a producción, capacitación y un periodo de acompañamiento cercano. Mi aporte es la documentación por rol, en bloques reutilizables, para que cada equipo resuelva sus dudas sin pedir otra sesión.", entrego: "Una estrategia de adopción por rol, que se adoptó con un cliente." },
+      { t: "Lanzamiento", papel: "Comparto · el business analyst capacita, yo preparo la documentación por rol", hago: "Salida a producción, capacitación y un periodo de acompañamiento cercano. Mi aporte es la documentación por rol, en bloques reutilizables, para que cada equipo resuelva sus dudas sin pedir otra sesión.", entrego: "Documentación por rol que redujo el tiempo de capacitaciones y reuniones. La estrategia de adopción por rol que propuse no llegó a implementarse." },
     ],
     roles: [
       { t: 'Quien solicita', necesita: 'Saber cómo pedir trabajo y seguir su estado sin preguntarle a nadie.', cuando: 'Desde el primer día.' },
@@ -44,7 +44,7 @@ const T = {
     ],
   },
   en: {
-    skill: 'Skill · Process, QA and adoption',
+    skill: 'Skill · Process, QA and training',
     titulo: 'One implementation, stage by stage',
     instr: 'Walk through the stages with the arrows or by tapping them. At the last one, pick a role.',
     etapasLabel: 'Stages of an implementation',
@@ -64,7 +64,7 @@ const T = {
       { t: "Design", papel: "I take part", hago: "The requirements are translated into the solution design: workflows, configuration and integrations. I take part in that definition; it goes through internal review and the client signs it off before the build, which curbs customisations that fall outside the scope.", entrego: "A signed-off solution design document." },
       { t: "Build", papel: "I advise · configuration is led by the project manager and business analyst", hago: "Adobe Workfront is configured on the approved design and progress is shown in demos to adjust with the client before testing. My role is consulting: advising on how to implement and work in the tool.", entrego: "The solution, configured and documented." },
       { t: "Testing", papel: "Shared · the business analyst guides the client, I do the technical QA", hago: "The client validates with real scenarios and test scripts, guided by the business analyst. I check every flow end to end and fix bugs with development before formal sign-off.", entrego: "Bugs fixed and client sign-off before going to production." },
-      { t: "Launch", papel: "Shared · the business analyst trains, I design role-based adoption", hago: "Go-live, training and a period of close support. My contribution is the role-based documentation, in reusable blocks, so each team can answer its own questions without asking for another session.", entrego: "A role-based adoption strategy, adopted by one client." },
+      { t: "Launch", papel: "Shared · the business analyst trains, I prepare role-based documentation", hago: "Go-live, training and a period of close support. My contribution is the role-based documentation, in reusable blocks, so each team can answer its own questions without asking for another session.", entrego: "Role-based documentation that reduced time spent on trainings and meetings. The role-based adoption strategy I proposed was never implemented." },
     ],
     roles: [
       { t: 'Requesters', necesita: 'Knowing how to request work and follow its status without asking anyone.', cuando: 'From day one.' },

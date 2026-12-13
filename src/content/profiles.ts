@@ -1,8 +1,8 @@
 /**
  * Perfiles del portafolio.
  *
- * Un solo sitio y dos maneras de presentarlo: `ba` (UX Strategist & Business
- * Analyst) vive en la raíz y `ux` (UX Designer) bajo /ux/. Aquí va SOLO lo
+ * Un solo sitio y dos maneras de presentarlo: `ba` (consultor de procesos y
+ * análisis de negocio) vive en la raíz y `ux` (UX Designer) bajo /ux/. Aquí va SOLO lo
  * que cambia entre perfiles —posicionamiento, énfasis y la hoja de vida que se
  * descarga—. Lo compartido (Sobre mí, la trayectoria) existe una sola vez, en
  * su archivo de siempre. La home y los casos de /ux/ tienen diseño y texto
@@ -78,11 +78,8 @@ interface ProfileText {
 }
 
 interface ProfileDef {
-  /**
-   * Cargo para buscadores: va en los datos estructurados (JSON-LD), no en la
-   * página. En la raíz conserva "Business Analyst" sin mostrarlo.
-   */
-  puesto: string;
+  /** Cargo para buscadores, por idioma: va en los datos estructurados (JSON-LD). */
+  puesto: Record<Lang, string>;
   /** Imagen de vista previa al compartir el enlace. */
   ogImage: string;
   /** `/ux/` no debe competir con la versión principal en buscadores. */
@@ -97,46 +94,64 @@ interface ProfileDef {
 }
 
 export const PROFILES: Record<Profile, ProfileDef> = {
-  /* ── UX Strategist & Business Analyst · raíz ── */
+  /* ── Consultor de procesos y análisis de negocio · raíz ── */
   ba: {
-    puesto: 'UX Strategist & Business Analyst',
+    puesto: {
+      es: 'Consultor de procesos y análisis de negocio',
+      en: 'Process & Business Analysis Consultant',
+    },
+    // TODO(Emilio): falta la og.jpg nueva (1200×630) con el posicionamiento de procesos.
     ogImage: '/og.jpg',
     noindex: false,
+    // TODO(Emilio): faltan las hojas de vida nuevas (HV_Emilio_Romero_Procesos_ES.pdf y
+    // Resume_Emilio_Romero_Process.pdf); las de public/uploads/ todavía son las anteriores.
     cv: {
       es: '/uploads/cv-emilio-romero-es.pdf',
       en: '/uploads/cv-emilio-romero-en.pdf',
     },
     es: {
-      homeTitle: 'Emilio Romero — UX Strategist & Business Analyst en Bogotá',
+      homeTitle: 'Emilio Romero — Consultor de procesos y análisis de negocio en Bogotá',
       /* Encima del titular: quien llega desde LinkedIn tiene que saber qué eres
          antes de leer la frase. Va en el estilo discreto del kicker para no
-         competir con ella. "Business Analyst" no se muestra: vive en el
-         <title> y en `puesto`, para buscadores. */
-      heroKicker: 'UX Strategist · Research aplicado a decisiones de negocio — Bogotá · Remoto global',
-      homeDescription: HOME.es.heroSub,
+         competir con ella. */
+      heroKicker: 'Procesos · Requerimientos · Experiencia del cliente — Bogotá · Remoto',
+      homeDescription:
+        'Consultor de procesos y análisis de negocio en Bogotá: mapeo procesos, levanto requerimientos e impulso la mejora continua y la experiencia del cliente.',
       homeSkills: [
-        'Análisis de negocio',
-        'Levantamiento de requerimientos',
         'Mapeo de procesos',
+        'Levantamiento de requerimientos',
+        'Análisis de negocio',
+        'Análisis de causa raíz',
         'Gestión de stakeholders',
-        'Definición de KPIs',
+        'Seguimiento de KPIs',
         'Priorización',
+        'Configuración de flujos y formularios',
+        'Capacitación de equipos',
         'UX research',
         'Entrevistas y síntesis',
         'Journey maps',
         'Usability testing',
-        'Estrategia de producto',
-        'Figma',
-        'Power BI',
         'Adobe Workfront',
       ],
-      aboutRole: 'UX Strategist · Research aplicado a decisiones de negocio',
+      aboutRole: 'Consultor de procesos y análisis de negocio · Mejora continua y experiencia del cliente',
       aboutHook: 'Investigo para entender el negocio y a su gente, y diseño el sistema que resuelve lo que encuentro. No creo que una cosa se pueda hacer bien sin la otra.',
-      aboutChips: ['Análisis de negocio', 'Análisis de requerimientos', 'Mapeo de procesos', 'Definición de KPIs', 'Gestión de stakeholders', 'UX Research', 'Bogotá · Remoto', 'Inglés C1'],
+      aboutChips: ['Mapeo de procesos', 'Levantamiento de requerimientos', 'Análisis de negocio', 'Mejora continua', 'Experiencia del cliente', 'Gestión de stakeholders', 'Bogotá · Remoto', 'Inglés C1'],
       aboutSkills: [
         {
-          label: 'Análisis de negocio',
-          items: ['Análisis de requerimientos', 'Mapeo y rediseño de procesos', 'Casos de uso', 'Gestión de stakeholders', 'Definición de KPIs y métricas', 'Priorización (impacto vs esfuerzo)', 'Diseño de modelos operativos'],
+          label: 'Análisis de negocio y procesos',
+          items: [
+            'Mapeo y rediseño de procesos',
+            'Levantamiento de requerimientos',
+            'Análisis de requerimientos',
+            'Análisis de causa raíz',
+            'Análisis de brechas',
+            'Casos de uso',
+            'Gestión de stakeholders',
+            'Definición de KPIs y métricas',
+            'Seguimiento de KPIs',
+            'Priorización (impacto vs esfuerzo)',
+            'Diseño de modelos operativos',
+          ],
         },
         {
           label: 'Estrategia de experiencia',
@@ -144,41 +159,77 @@ export const PROFILES: Record<Profile, ProfileDef> = {
         },
         {
           label: 'Entrega',
-          items: ['Documentación funcional', 'Documentación como producto', 'Consultoría de implementación', 'Análisis de riesgos', 'Capacitación y habilitación', 'Metodologías ágiles'],
+          items: ['Configuración de flujos y formularios', 'QA de punta a punta', 'Documentación funcional', 'Documentación como producto', 'Consultoría de implementación', 'Supervisión y capacitación de equipo', 'Análisis de riesgos', 'Metodologías ágiles'],
         },
         {
           label: 'Herramientas',
-          items: ['Figma', 'Webflow', 'Adobe Workfront', 'Adobe Creative Suite', 'Power BI', 'GoHighLevel', 'HTML / CSS / JS', 'Confluence / Jira', 'Google Workspace', 'Microsoft 365', 'Claude, Gemini, NotebookLM'],
+          items: ['Adobe Workfront', 'Jira / Confluence', 'Monday', 'Trello', 'GoHighLevel', 'Google Workspace', 'Microsoft 365', 'Figma', 'Canva', 'Adobe Creative Suite', 'Webflow', 'HTML / CSS / JS', 'Unity', 'CapCut', 'Claude, ChatGPT, Gemini, NotebookLM', 'Magnific'],
         },
       ],
+      jobTitles: { qstrauss: 'Technical Architect · Project Manager' },
+      jobDetails: {
+        qstrauss: {
+          org: 'QStrauss Consulting · Implementaciones de software empresarial',
+          lede: 'Implementaciones de Adobe Workfront para clientes enterprise de retail, banca y consumo masivo. Technical Architect desde abril de 2026 y, desde octubre de 2026, también Project Manager.',
+          bullets: [
+            'Participé en 4 o más implementaciones de punta a punta, de 3 a más de 6 meses cada una. El business analyst lideraba el pre-discovery y el discovery; la configuración la lideraban el project manager y el business analyst, y yo asesoraba sobre cómo implementar y trabajar en la herramienta.',
+            'Configuré flujos de trabajo, colas de solicitudes, formularios de entrega, calendarios y usuarios. Parte de esa configuración se usa hoy en producción.',
+            'Mejoré el proceso de capacitación de los nuevos integrantes de la empresa: la documentación que produje redujo el tiempo dedicado a capacitaciones y reuniones con clientes.',
+            'Supervisé a una persona junior: le asignaba tareas, revisaba sus entregables y la capacitaba en la implementación.',
+            'Hice QA del proceso de punta a punta: pruebas con usuarios y revisión de bugs con el equipo.',
+          ],
+        },
+        ropofy: {
+          bullets: [
+            'Lideré la adopción de la plataforma en la cartera de clientes: acompañé implementaciones, resolví incidencias y fui el puente entre cliente y equipo de desarrollo.',
+            'Monitoreé métricas de atracción, retención, ventas, visualización en redes y tiempos de respuesta.',
+            'Rediseñé el sitio del producto partiendo de necesidades reales de usuario final; acompañó el crecimiento de tráfico y leads en la etapa de estabilización de la compañía.',
+            'Diseñé y dicté capacitaciones continuas en automatización de procesos y bots de IA.',
+            'Aporté a las estrategias de reactivación de clientes y generación de leads con el equipo comercial.',
+          ],
+        },
+      },
     },
     en: {
-      homeTitle: 'Emilio Romero — UX Strategist & Business Analyst in Bogotá',
-      heroKicker: 'UX Strategist · Research applied to business decisions — Bogotá · Remote worldwide',
-      homeDescription: HOME.en.heroSub,
+      homeTitle: 'Emilio Romero — Process & Business Analysis Consultant in Bogotá',
+      heroKicker: 'Processes · Requirements · Customer Experience — Bogotá · Remote',
+      homeDescription:
+        'Process & business analysis consultant in Bogotá: I map processes, gather requirements and drive continuous improvement and customer experience.',
       homeSkills: [
-        'Business analysis',
-        'Requirements analysis',
         'Process mapping',
+        'Requirements gathering',
+        'Business analysis',
+        'Root cause analysis',
         'Stakeholder management',
-        'KPI definition',
+        'KPI tracking',
         'Prioritization',
+        'Workflow & form configuration',
+        'Team training',
         'UX research',
         'Interviews and synthesis',
         'Journey maps',
         'Usability testing',
-        'Product strategy',
-        'Figma',
-        'Power BI',
         'Adobe Workfront',
       ],
-      aboutRole: 'UX Strategist · Research applied to business decisions',
+      aboutRole: 'Process & Business Analysis Consultant · Process Improvement & Customer Experience',
       aboutHook: 'I research to understand the business and the people in it, and I design the system that solves what I find. I don’t think either half can be done well without the other.',
-      aboutChips: ['Business analysis', 'Requirements analysis', 'Process mapping', 'KPI definition', 'Stakeholder management', 'UX research', 'Bogotá · Remote', 'English C1'],
+      aboutChips: ['Process mapping', 'Requirements gathering', 'Business analysis', 'Process improvement', 'Customer experience', 'Stakeholder management', 'Bogotá · Remote', 'English C1'],
       aboutSkills: [
         {
-          label: 'Business analysis',
-          items: ['Requirements analysis', 'Process mapping and redesign', 'Use cases', 'Stakeholder management', 'KPI and metric definition', 'Prioritization (impact vs effort)', 'Operating model design'],
+          label: 'Business & process analysis',
+          items: [
+            'Process mapping and redesign',
+            'Requirements gathering',
+            'Requirements analysis',
+            'Root cause analysis',
+            'Gap analysis',
+            'Use cases',
+            'Stakeholder management',
+            'KPI and metric definition',
+            'KPI tracking',
+            'Prioritization (impact vs effort)',
+            'Operating model design',
+          ],
         },
         {
           label: 'Experience strategy',
@@ -186,13 +237,36 @@ export const PROFILES: Record<Profile, ProfileDef> = {
         },
         {
           label: 'Delivery',
-          items: ['Functional documentation', 'Documentation as a product', 'Implementation consulting', 'Risk analysis', 'Training and enablement', 'Agile methodologies'],
+          items: ['Workflow & form configuration', 'End-to-end QA', 'Functional documentation', 'Documentation as a product', 'Implementation consulting', 'Team supervision & training', 'Risk analysis', 'Agile methodologies'],
         },
         {
           label: 'Tools',
-          items: ['Figma', 'Webflow', 'Adobe Workfront', 'Adobe Creative Suite', 'Power BI', 'GoHighLevel', 'HTML / CSS / JS', 'Confluence / Jira', 'Google Workspace', 'Microsoft 365', 'Claude, Gemini, NotebookLM'],
+          items: ['Adobe Workfront', 'Jira / Confluence', 'Monday', 'Trello', 'GoHighLevel', 'Google Workspace', 'Microsoft 365', 'Figma', 'Canva', 'Adobe Creative Suite', 'Webflow', 'HTML / CSS / JS', 'Unity', 'CapCut', 'Claude, ChatGPT, Gemini, NotebookLM', 'Magnific'],
         },
       ],
+      jobTitles: { qstrauss: 'Technical Architect · Project Manager' },
+      jobDetails: {
+        qstrauss: {
+          org: 'QStrauss Consulting · Enterprise software implementations',
+          lede: 'Adobe Workfront implementations for enterprise clients in retail, banking and consumer goods. Technical Architect since April 2026 and, since October 2026, also Project Manager.',
+          bullets: [
+            'Took part in 4+ end-to-end implementations, each lasting 3 to 6+ months. The business analyst led pre-discovery and discovery; configuration was led by the project manager and the business analyst, and I advised on how to implement and work in the tool.',
+            'Configured workflows, request queues, delivery forms, calendars and users. Part of that configuration is in production today.',
+            'Improved the training process for new team members: the documentation I produced reduced time spent on trainings and client meetings.',
+            'Supervised a junior team member: assigned tasks, reviewed deliverables and trained them on the implementation.',
+            'Ran end-to-end process QA: user testing and bug review with the team.',
+          ],
+        },
+        ropofy: {
+          bullets: [
+            'I led platform adoption across the client portfolio: supporting implementations, resolving issues and acting as the bridge between clients and the development team.',
+            'I monitored acquisition, retention, sales, social reach and response-time metrics.',
+            "I redesigned the product website from real end-user needs; it accompanied traffic and lead growth during the company's stabilization stage.",
+            'I designed and delivered ongoing training on process automation and AI bots.',
+            'I contributed to client reactivation and lead generation strategy alongside the commercial team.',
+          ],
+        },
+      },
     },
   },
 
@@ -200,9 +274,10 @@ export const PROFILES: Record<Profile, ProfileDef> = {
      y de la Home v3. Su home y sus casos tienen diseño propio (HOME_UX y
      CASES_UX); aquí queda lo que comparte con Sobre mí y los metadatos. */
   ux: {
-    puesto: 'UX Designer',
+    puesto: { es: 'UX Designer', en: 'UX Designer' },
+    // TODO(Emilio): faltan HV_Emilio_Romero_UX_ES.pdf y Resume_Emilio_Romero_UX.pdf para reemplazar las de /ux/.
     ogImage: '/og-ux.jpg',
-    noindex: false,
+    noindex: true,
     cv: {
       es: '/uploads/cv-emilio-romero-ux-es.pdf',
       en: '/uploads/cv-emilio-romero-ux-en.pdf',
@@ -242,7 +317,7 @@ export const PROFILES: Record<Profile, ProfileDef> = {
         },
         {
           label: 'Consultoría y estrategia',
-          items: ['Análisis de requerimientos', 'Mapeo de procesos', 'Gestión de stakeholders', 'Estrategia de adopción', 'QA de flujos', 'Metodologías ágiles'],
+          items: ['Análisis de requerimientos', 'Mapeo de procesos', 'Gestión de stakeholders', 'Capacitación y documentación', 'QA de flujos', 'Metodologías ágiles'],
         },
         {
           label: 'Herramientas',
@@ -257,7 +332,7 @@ export const PROFILES: Record<Profile, ProfileDef> = {
           bullets: [
             'Participo de punta a punta en implementaciones de Adobe Workfront para clientes enterprise de retail, banca y consumo masivo, desde el discovery hasta la salida a producción: asesoro cómo implementar y cómo trabajar en la herramienta, junto al project manager y el business analyst, que lideran la configuración.',
             'Mapeo cómo trabaja realmente cada equipo frente a lo configurado en la herramienta, para separar lo estándar de la plataforma de lo propio de cada cliente.',
-            'Diseñé una estrategia de adopción por rol, con documentación y capacitaciones, que se adoptó con un cliente en una implementación de unos 6 meses de punta a punta.',
+            'Mejoré el proceso de capacitación para nuevos integrantes: la documentación que produje redujo el tiempo de capacitaciones y reuniones con clientes. Configuré flujos, colas de solicitudes, formularios, calendarios y usuarios que hoy se usan en producción.',
             'Pruebo los flujos de punta a punta con desarrollo, revisando bugs antes de llegar al cliente, y apoyo las pruebas del cliente (UAT).',
           ],
         },
@@ -288,7 +363,7 @@ export const PROFILES: Record<Profile, ProfileDef> = {
       education: [
         { what: 'Diseñador Interactivo, énfasis en UX/UI y Game Design', where: 'Universidad Jorge Tadeo Lozano · 2020 – 2024' },
         { what: 'Bootcamp UX Front-End', where: 'Cymetria · 2024' },
-        { what: 'McKinsey.org Forward', where: 'Programa en curso · 2026' },
+        { what: 'McKinsey.org Forward Program', where: 'Completado · dic 2026' },
         { what: 'Bachillerato', where: 'Gimnasio Moderno · Bogotá' },
       ],
       contacto: {
@@ -330,7 +405,7 @@ export const PROFILES: Record<Profile, ProfileDef> = {
         },
         {
           label: 'Consulting & strategy',
-          items: ['Requirements analysis', 'Process mapping', 'Stakeholder management', 'Adoption strategy', 'Flow QA', 'Agile'],
+          items: ['Requirements analysis', 'Process mapping', 'Stakeholder management', 'Training and documentation', 'Flow QA', 'Agile'],
         },
         {
           label: 'Tools',
@@ -345,7 +420,7 @@ export const PROFILES: Record<Profile, ProfileDef> = {
           bullets: [
             'Take part end to end in Adobe Workfront implementations for enterprise clients in retail, banking and consumer goods, from discovery to go-live, advising on how to implement and work in the tool alongside the project manager and business analyst, who lead the configuration.',
             'Map how each team really works against what is configured in the tool, to separate what is standard on the platform from what is specific to each client.',
-            'Designed a role-based adoption strategy, with documentation and training, adopted by one client in an end-to-end implementation of about 6 months.',
+            'Improved the training process for new team members: the documentation I produced reduced time spent on trainings and client meetings. Configured workflows, request queues, forms, calendars and users now used in production.',
             'Test flows end to end with development, reviewing bugs before they reach the client, and support client testing (UAT).',
           ],
         },
@@ -376,7 +451,7 @@ export const PROFILES: Record<Profile, ProfileDef> = {
       education: [
         { what: 'BA Interactive Design, UX/UI and Game Design', where: 'Universidad Jorge Tadeo Lozano · 2020 – 2024' },
         { what: 'UX Front-End Bootcamp', where: 'Cymetria · 2024' },
-        { what: 'McKinsey.org Forward', where: 'In progress · 2026' },
+        { what: 'McKinsey.org Forward Program', where: 'Completed · Dec 2026' },
         { what: 'High School Diploma', where: 'Gimnasio Moderno · Bogotá' },
       ],
       contacto: {

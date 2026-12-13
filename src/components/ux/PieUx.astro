@@ -4,6 +4,7 @@ import { HOME_UX } from '../../content/home';
 import type { Lang } from '../../content/ui';
 import { rutas } from '../../content/profiles';
 import { withBase } from '../../lib/paths';
+import { avisoAnalitica } from '../../lib/analitica';
 
 interface Props {
   lang: Lang;
@@ -16,6 +17,7 @@ interface Props {
 const { lang, variante, otroIdioma } = Astro.props;
 const t = HOME_UX[lang].pie;
 const otro = lang === 'es' ? 'en' : 'es';
+const aviso = avisoAnalitica(lang);
 ---
 
 <footer class="pie">
@@ -32,9 +34,18 @@ const otro = lang === 'es' ? 'en' : 'es';
       )
     }
   </div>
+  {aviso && <p class="pie-aviso">{aviso}</p>}
 </footer>
 
 <style>
+  .pie-aviso {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 40px) 20px;
+    font-size: 13px;
+    color: var(--sobre-tinta-meta);
+  }
+
   .pie {
     background: var(--tinta);
     border-top: 1px solid #3a3d45;
