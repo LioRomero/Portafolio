@@ -1,6 +1,6 @@
 /** Los tres casos en detalle. Copiado de `Casos Emilio.dc.html`. */
 
-export const CASE_ORDER = ['ropofy', 'qstrauss', 'bid'] as const;
+export const CASE_ORDER = ['qstrauss', 'ropofy', 'bid'] as const;
 export type CaseKey = (typeof CASE_ORDER)[number];
 
 export const CASES_UI = {
@@ -63,7 +63,7 @@ export const CASES = {
       title: 'Me contrataron para rediseñar una web. El problema estaba en el silencio.',
       sub: 'Ropofy vendía bien y perdía clientes sin saber dónde. El sitio no era el cuello de botella: lo era el tiempo que tardaban en responder.',
       cols: [
-        ['Mi rol', 'Investigación y rediseño del sitio del producto junto al equipo creativo, y acompañamiento de implementaciones para mipymes en Argentina, Colombia, Chile y Ecuador.'],
+        ['Mi rol', 'Investigación y rediseño del sitio del producto junto al equipo creativo, monitoreo de métricas de atracción, retención, ventas, visualización en redes y tiempos de respuesta, y acompañamiento de implementaciones para mipymes en Argentina, Colombia, Chile y Ecuador.'],
         ['La decisión', 'Diseñar el sitio alrededor del contacto —no del catálogo— y ordenar los canales de entrada.'],
         ['El resultado', 'El rediseño acompañó el crecimiento de tráfico y de generación de leads durante la etapa de estabilización de la compañía.', true],
       ],
@@ -122,7 +122,7 @@ export const CASES = {
       title: 'They hired me to redesign a website. The problem was the silence.',
       sub: "Ropofy was selling well and losing customers without knowing where. The site wasn't the bottleneck — how long they took to reply was.",
       cols: [
-        ['My role', 'Research and redesign of the product site with the creative team, plus implementation support for small businesses in Argentina, Colombia, Chile and Ecuador.'],
+        ['My role', 'Research and redesign of the product site with the creative team, monitoring of acquisition, retention, sales, social reach and response-time metrics, plus implementation support for small businesses in Argentina, Colombia, Chile and Ecuador.'],
         ['The decision', 'Build the site around getting in touch — not around the catalogue — and put the inbound channels in order.'],
         ['The outcome', 'The redesign accompanied the growth in traffic and lead generation during the company’s stabilisation stage.', true],
       ],
@@ -182,13 +182,13 @@ export const CASES = {
     tab: 'QStrauss',
     accent: '#8B7BF0',
     es: {
-      chips: [['Consultoría · Enterprise', 'mind'], ['Technical Architect', 'line'], ['Abr 2026 – Nov 2026', 'line']],
+      chips: [['Consultoría · Enterprise', 'mind'], ['Technical Architect · Project Manager', 'line'], ['Abr 2026 – hoy', 'line']],
       title: 'Entregábamos la plataforma configurada. El conocimiento se quedaba con nosotros.',
       sub: 'Las implementaciones salían bien. Meses después, el cliente seguía llamando para preguntar cómo funcionaba lo que ya tenía.',
       cols: [
-        ['Mi rol', 'Consultoría de implementación, levantamiento de requerimientos, diagnóstico de configuración y diseño de la documentación como producto.'],
+        ['Mi rol', 'Participé en 4 o más implementaciones de punta a punta: asesoré sobre cómo implementar y trabajar en la herramienta, configuré flujos, colas de solicitudes, formularios, calendarios y usuarios, hice QA del proceso y supervisé a una persona junior. El pre-discovery y el discovery los lideraba el business analyst.'],
         ['La decisión', 'Tratar la documentación como un sistema reutilizable, no como un anexo que se escribe al final de cada proyecto.'],
-        ['El resultado', 'Menos tiempo en capacitaciones, reuniones y aclaraciones dentro de implementaciones que corren de 3 a más de 6 meses.', true],
+        ['El resultado', 'Parte de la configuración se usa en producción, y mejoré el proceso de capacitación de los nuevos integrantes: la documentación redujo el tiempo de capacitaciones y reuniones con clientes, en implementaciones de 3 a más de 6 meses.', true],
       ],
       note: 'Es el caso más reciente y el que menos puedo mostrar: hay NDA. Por eso lo enseño con esquemas redibujados y no con capturas: ni los datos de cliente ni la herramienta interna salen de la empresa.',
       brief: {
@@ -241,13 +241,13 @@ export const CASES = {
       ],
     },
     en: {
-      chips: [['Consulting · Enterprise', 'mind'], ['Technical Architect', 'line'], ['Apr 2026 – Nov 2026', 'line']],
+      chips: [['Consulting · Enterprise', 'mind'], ['Technical Architect · Project Manager', 'line'], ['Apr 2026 – present', 'line']],
       title: 'We delivered the platform configured. The knowledge stayed with us.',
       sub: 'The implementations went well. Months later the client was still calling to ask how the thing they already owned worked.',
       cols: [
-        ['My role', 'Implementation consulting, requirements gathering, configuration diagnosis, and designing documentation as a product.'],
+        ['My role', 'I took part in 4+ end-to-end implementations: I advised on how to implement and work in the tool, configured workflows, request queues, forms, calendars and users, ran end-to-end QA and supervised a junior team member. Pre-discovery and discovery were led by the business analyst.'],
         ['The decision', 'Treat documentation as a reusable system, not as an appendix written at the end of each project.'],
-        ['The outcome', 'Less time spent on training, meetings and clarifications inside implementations that run from 3 to 6+ months.', true],
+        ['The outcome', 'Part of the configuration is in production, and I improved the training process for new team members: the documentation reduced time spent on trainings and client meetings, in implementations that run from 3 to 6+ months.', true],
       ],
       note: "It's the most recent case and the one I can show least of: there's an NDA. So I show it with redrawn diagrams, not screenshots: neither client data nor the internal tool leaves the company.",
       brief: {
